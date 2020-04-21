@@ -9,15 +9,25 @@
 ## set up the yocto and build an image for raspberry Pi 3+
 
 `git clone -b pyro git://git.yoctoproject.org/poky.git
+
 mkdir sources
+
 cd sources
+
 git clone -b pyro git://git.openembedded.org/meta-openembedded
+
 git clone -b pyro https://github.com/agherzan/meta-raspberrypi.git
+
 cd ..
+
 source poky/oe-init-build-env rpi-estei-build
+
 bitbake-layers add-layer ../sources/meta-raspberrypi  
+
 bitbake-layers add-layer ../sources/meta-openembedded/meta-oe/
+
 bitbake-layers add-layer ../sources/meta-openembedded/meta-python/
+
 bitbake-layers add-layer ../sources/meta-openembedded/meta-networking.
 `
 
