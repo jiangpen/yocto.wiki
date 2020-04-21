@@ -7,7 +7,7 @@
 * create a simple application and put into filesystem
 
 ## set up the yocto and build an image for raspberry Pi 3+
-`git clone -b pyro git://git.yoctoproject.org/poky.git
+```git clone -b pyro git://git.yoctoproject.org/poky.git
 mkdir sources
 cd sources
 git clone -b pyro git://git.openembedded.org/meta-openembedded
@@ -17,7 +17,7 @@ source poky/oe-init-build-env rpi-estei-build
 bitbake-layers add-layer ../sources/meta-raspberrypi  
 bitbake-layers add-layer ../sources/meta-openembedded/meta-oe/
 bitbake-layers add-layer ../sources/meta-openembedded/meta-python/
-bitbake-layers add-layer ../sources/meta-openembedded/meta-networking.`
+bitbake-layers add-layer ../sources/meta-openembedded/meta-networking.```
 
 Change the machine to raspberryPi 3.
 edit >  conf/local.conf
