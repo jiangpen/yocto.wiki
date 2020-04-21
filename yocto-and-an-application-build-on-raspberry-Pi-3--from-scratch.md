@@ -35,10 +35,13 @@ adding below to enable usart
 
 ## Create a simple application and put that into file system
 adding a new layer called pjiang, under poky folder:
-`yocto-layer create pjiang
-bitbake-layers add-layer "../meta-pjiang"`
+```
+yocto-layer create pjiang
+bitbake-layers add-layer "../meta-pjiang"
+```
 change the poky/meta-pjiang/recipes-pjiang/pjiang/pjiang_1.0.bb as below
-`LICENSE = "MIT"
+```
+LICENSE = "MIT"
 LIC_FILES_CHKSUM = "file://${COMMON_LICENSE_DIR}/MIT;md5=0835ade698e0bcf8506ecda2f7b4f302"
 DESCRIPTION = "Example pjiang application for Yocto build."
 SECTION = "pjiang"
@@ -54,31 +57,37 @@ do_install() {
 }
 INSANE_SKIP_${PN} = "ldflags"
 #For dev packages only
-INSANE_SKIP_${PN}-dev = "ldflags"`
+INSANE_SKIP_${PN}-dev = "ldflags"
+```
 
 create a folder name pjiang and put test.c as below in that folder:
-`#include "stdio.h"
+```
+#include "stdio.h"
 void main()
 {
  printf("hello world\n");
-}`
+}
+```
 
 change the layer config file "poky/meta-pjiang/conf/layer.conf"
 here can use IMAGE_INSTALL_append to install all required file to filesystem, for example pjiang and vim, you can put configure file as well.
 
-`BBPATH := "${BBPATH}:${LAYERDIR}"
+```
+BBPATH := "${BBPATH}:${LAYERDIR}"
 # We have a packages directory, add to BBFILES 
 BBFILES := "${BBFILES} ${LAYERDIR}/recipes-*/*/*.bb \
             ${LAYERDIR}/recipes-*/*/*.bbappend"
 BBFILE_COLLECTIONS += "pjiang"
 BBFILE_PATTERN_pjiang := "^${LAYERDIR}/"
 BBFILE_PRIORITY_pjiang := "5"
-IMAGE_INSTALL_append = " vim pjiang"`
+IMAGE_INSTALL_append = " vim pjiang"
+```
 
 Finally add the layer to build system.
 edit 'rpi-estei-build/conf/bblayers.conf'
 change like below:
-`POKY_BBLAYERS_CONF_VERSION = "2"
+```
+POKY_BBLAYERS_CONF_VERSION = "2"
 
 BBPATH = "${TOPDIR}"
 BBFILES ?= ""
@@ -91,7 +100,8 @@ BBLAYERS ?= " \
   /mydrive/build/mypi/sources/meta-openembedded/meta-oe \
   /mydrive/build/mypi/sources/meta-openembedded/meta-python \
   /mydrive/build/mypi/sources/meta-openembedded/meta-networking \
-  **/mydrive/build/mypi/poky/meta-pjiang** \`
+  **/mydrive/build/mypi/poky/meta-pjiang** \
+```
 Last step is to build the system, it will take very long time:
 from folder rpi-estei-build
 `bitbake rpi-basic-image`
