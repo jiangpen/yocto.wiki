@@ -68,4 +68,4 @@ do_install_append(){
 
 }
 ```
-# Burn the SDcard, and the hello world should print to console every 2 second from go program
+Burn the SDcard, and the hello world should print to console every 2 second from go program
