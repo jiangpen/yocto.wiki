@@ -57,3 +57,15 @@ BBFILE_PRIORITY_mygo = "6"
 IMAGE_INSTALL_append = "  mygo"
 ```
 Make sure the > /mydrive/build/mypi/poky/meta-mygo in the mypi/rpi-estei-build/conf/bblayer.conf
+
+# Adding this go program into the inittab, to allow it start automatically
+edit poky/meta/recipes-core/sysvinit/sysvinit-inittab_2.88dsf.bb
+adding below at the end of this file
+```
+do_install_append(){
+
+    echo "MM:12345:respawn:/usr/bin/helloworld" >> ${D}${sysconfdir}/inittab
+
+}
+```
+# Burn the SDcard, and the hello world should print to console every 2 second from go program
